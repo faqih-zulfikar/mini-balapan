@@ -50,7 +50,7 @@
 
     // ---- Lintasan: alas potong kertas ----
     const alas = kanvas(512, 1024, (c, w, h) => {
-      if (!meja_) return KEMENKEU_ARENA.aspal(c, w, h);
+      if (!meja_) return (SK.malam ? MAINAN.alas : KEMENKEU_ARENA.aspal)(c, w, h);
       c.fillStyle = '#1d5a5a'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(190,240,220,.20)'; c.lineWidth = 1.5;
       for (let i = 0; i <= 18; i++) { c.beginPath(); c.moveTo(i * w / 18, 0); c.lineTo(i * w / 18, h); c.stroke(); } for (let i = 0; i < 36; i++) { c.globalAlpha = i % 6 ? 1 : 2; c.beginPath(); c.moveTo(0, i * h / 36); c.lineTo(w, i * h / 36); c.stroke(); }
       const r = acak(8); for (let i = 0; i < 90; i++) { c.strokeStyle = 'rgba(8,35,35,.22)'; c.lineWidth = 1 + r() * 2; const x = r() * w, y = r() * h; c.beginPath(); c.moveTo(x, y); c.lineTo(x + r() * 20 - 10, y + 40 + r() * 120); c.stroke(); }
@@ -80,7 +80,7 @@
 
     // ---- Benda raksasa ----
     const kertas = ['#fffdf5', '#f4efe0', '#fff'], map3 = ['#d8453a', '#2f8f5b', '#2e66b8', '#e9b32b'];
-    let taruh = {}, stempelG, pensilG, ada = [];
+    let tambahan, taruh = {}, stempelG, pensilG, ada = [];
     if (meja_) {
     const berkas = (n, w, d) => { const b = []; let y = 0; for (let i = 0; i < n; i++) { const m = R() < .4, t = m ? .7 : 1.1 + R() * 1.4; b.push([kotak(w + (m ? 1 : 0), t, d + (m ? 1 : 0), .2, 1), m ? map3[R() * 4 | 0] : kertas[R() * 3 | 0], R() - .5, y + t / 2, R() - .5, 0, (R() - .5) * .22]); y += t; } return gabung(b); };
     const gelas = gabung([[putar([[0, 0], [5.6, 0], [6.3, .5], [7, 4], [7.2, 14.5], [7.5, 15], [7.2, 15.3], [6.7, 14.6], [6.5, 12.6]], 36), '#fff'], [sil(6.6, 6.6, .2, 32), '#3b1c0c', 0, 12.8, 0], [new T.TorusGeometry(4, 1, 12, 24, Math.PI), '#fff', 6.8, 8, 0, 0, 0, -X], [sil(7.16, 7.1, 1, 36, true), '#ffe9a8', 0, 11.6, 0], [sil(7.1, 7.02, .5, 36, true), '#ffe9a8', 0, 3.6, 0]]);
@@ -135,8 +135,8 @@
       const d = [[], [], []]; for (let i = 0; i < 620; i++) { const s = R() * Z.L, q = (R() < .5 ? -1 : 1), a = q > 0 ? kanan(s) : 9; Z.dunia(s, q * (a + 1.8 + R() * 6), 0, p); if (Z.jarak(p.x, p.z) < 10.6) continue; d[i % 3].push({ x: p.x, y: -.4, z: p.z, ry: R() * 6, rz: i % 3 === 1 ? R() * 1.2 : 0, k: .8 + R() * .6, w: ['#e8452e', '#2e7bd6', '#ffc928', '#39a85b', '#ff7fb0', '#e6e6e6'][R() * 6 | 0] }); }
       banyak(klip, mKilap, d[0], false); banyak(pin, mKilap, d[1]); banyak(permen, mKilap, d[2]); }
 
-    } else { const r = ({ kemenkeu: KEMENKEU_ARENA.bangun, monas: KOTA.monas, gbk: KOTA.gbk, semanggi: KOTA.semanggi })[SK.id]({ T, Z, SK, scene, renderer, suasana, kanan, banyak, mKusam, mKilap, mutu }); stempelG = r.hantam; pensilG = r.guling; }
-    if (!meja_) { // Umbul-umbul melintang di atas jalan
+    } else { const r = ({ kemenkeu: KEMENKEU_ARENA.bangun, monas: KOTA.monas, gbk: KOTA.gbk, semanggi: KOTA.semanggi, mainan: MAINAN.bangun })[SK.id]({ T, Z, SK, scene, renderer, suasana, kanan, banyak, pita, kilap, mKusam, mKilap, mutu }); tambahan = r.gerak; stempelG = r.hantam; pensilG = r.guling; }
+    if (!meja_ && !SK.malam) { // Umbul-umbul melintang di atas jalan
       const tiang = [], tali = [], kibar = [], p = new T.Vector3(), q = new T.Vector3(), bd = new T.BufferGeometry(); bd.setAttribute('position', new T.Float32BufferAttribute([-.95, 0, 0, .95, 0, 0, 0, -2.6, 0], 3)); bd.setAttribute('normal', new T.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1], 3)); bd.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 1, 0, .5, 1], 2));
       const dekat = (daftar, s, r) => daftar.some(k => Math.abs(Z.selisih(k.s == null ? k[0] : k.s, s)) < r);
       for (let s = 45; s < Z.L - 25; s += 66) { if (s > PINTAS.a - 8 && s < PINTAS.b + 8 || dekat(FITUR.kucing, s, 34) || dekat(FITUR.stempel, s, 15) || dekat(SK.moral, s, 12) || SK.papan.some(k => Math.abs(k[1] - s) < 10) || SK.hindar && SK.hindar.some(k => s > k[0] && s < k[1])) continue;
@@ -202,12 +202,12 @@
     const mU = new T.SpriteMaterial({ map: kanvas(128, 128, c => { const g = c.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(255,250,240,.5)'); g.addColorStop(1, 'rgba(255,250,240,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); }), transparent: true, depthWrite: false, opacity: .5 });
     for (const q of (taruh.gelas || []).slice(0, 24)) for (let i = 0; i < 3; i++) { const o = new T.Sprite(mU); scene.add(o); bergerak.push({ o, x: q.x, y: 13 * q.k, z: q.z, f: i / 3, k: q.k }); }
     // Cahaya
-    const hemi = new T.HemisphereLight(meja_ ? '#fff1da' : '#d9ecff', meja_ ? '#8a5a3a' : '#8d8f78', meja_ ? .38 : .46); scene.add(hemi); const sun = new T.DirectionalLight(meja_ ? '#ffe2b0' : '#fff0d6', meja_ ? 1.9 : 1.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = sc.bottom = -85; sc.right = sc.top = 85; sc.near = 20; sc.far = 420; sun.shadow.bias = -.0004; sun.shadow.normalBias = .12; scene.add(sun, sun.target);
+    const hemi = new T.HemisphereLight(SK.malam ? '#a49cff' : meja_ ? '#fff1da' : '#d9ecff', SK.malam ? '#5a3a6a' : meja_ ? '#8a5a3a' : '#8d8f78', SK.malam ? .66 : meja_ ? .38 : .46); scene.add(hemi); const sun = new T.DirectionalLight(SK.malam ? '#b9c8ff' : meja_ ? '#ffe2b0' : '#fff0d6', SK.malam ? .95 : meja_ ? 1.9 : 1.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = sc.bottom = -85; sc.right = sc.top = 85; sc.near = 20; sc.far = 420; sun.shadow.bias = -.0004; sun.shadow.normalBias = .12; scene.add(sun, sun.target);
     if (meja_) { suasana.fog = new T.Fog('#d9b183', 150, 760); suasana.background = new T.Color('#d2a877'); }
 
     const stempelY = (q, w) => { const t = ((w + q.s * .01) % 2.6); return t < 1.3 ? 13 : t < 1.5 ? 13 * (1 - ((t - 1.3) / .2) ** 2) : t < 1.9 ? 0 : 13 * (t - 1.9) / .7; };
     function gerak(dt, w, pem) { // pem: pemain {s, v}
-      panah.offset.y = -w * 1.6 % 1;
+      panah.offset.y = -w * 1.6 % 1; if (tambahan) tambahan(dt, w);
       for (const a of FITUR.ambil) { a.mati = Math.max(0, a.mati - dt); a.g.visible = a.mati <= 0; a.g.rotation.y += dt * 2.2; a.g.position.y = a.y0 + Math.sin(w * 3 + a.s) * .25; }
       for (const c of FITUR.cincin) c.m.scale.setScalar(1 + Math.sin(w * 5) * .03);
       for (const q of FITUR.stempel) { const l = q.y; q.y = stempelY(q, w); q.turun = q.y < l - .01; q.brak = q.y === 0 && l > 0; q.o.position.y = q.y0 + q.y; q.cap.material.opacity = .45 + .4 * (1 - q.y / 13); }

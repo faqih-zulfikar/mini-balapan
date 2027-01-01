@@ -34,8 +34,6 @@
     if (p.batik) { const q = gB.attributes.position, u = gB.attributes.uv, n = q.count / 6; for (let i = 0; i < q.count; i++) { const f = i / n | 0, x = f < 2 ? q.getZ(i) : f > 4 ? -q.getX(i) : q.getX(i), y = f > 1 && f < 4 ? q.getZ(i) : q.getY(i); u.setXY(i, x * .8 + f * .31, y * .8); } if (kain[1]) { const v = kain[1][0].attributes.uv; for (let i = 0; i < v.count; i++) v.setXY(i, v.getX(i) * 3, v.getY(i) * .8); } } else b.push(...kain);
     // titik pada permukaan kain: sisi 1 = dada, -1 = punggung
     const kulit = (x, y, sisi) => { const e = Math.max(0, Math.abs(x) - .55 * w + .4), f = Math.max(0, Math.abs(y - A + .65 * t) - .65 * t + .4), z = .05 + Math.sqrt(Math.max(0, .16 - e * e - f * f)), c = p.prt ? 1 - (x / px) ** 2 - ((y - 1.36) / .5) ** 2 : 0; return -.3 + sisi * Math.max(z, c > 0 ? Math.sqrt(c) * pz + sisi * .06 : 0); };
-    const batang = (p0, p1, r0, r1, c) => { const d = p1.clone().sub(p0), l = d.length(); b.push([sil(r1, r0, l, 14).applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0, 1, 0), d.normalize())), c, (p0.x + p1.x) / 2, (p0.y + p1.y) / 2, (p0.z + p1.z) / 2]); };
-    for (const s of [-1, 1]) { const bh = V(s * (.55 * w - .02), A - .3, -.28), sk = V(s * (.55 * w + .2), A - .72, .02), tg = V(s * .34, 1.66, .56); batang(bh, sk, .2, .19, p.baju); batang(sk, tg, .13, .12, KULIT); b.push([bola(.22), p.baju, bh.x, bh.y, bh.z], [bola(.19), p.baju, sk.x, sk.y, sk.z], [bola(.19), KULIT, tg.x, tg.y, tg.z]); }
     const dada = (x, y, g, c, lebih = 0) => bd.push([g, c, x, y + A - 2.06, kulit(x, y + A - 2.06, 1) + lebih]), pung = (x, y, g, c, lebih = 0, rz = 0) => bd.push([g, c, x, y, kulit(x, y, -1) - lebih, 0, 0, rz]);
     b.push([new T.TorusGeometry(.33, .11, 10, 22), p.jas ? '#ffffff' : gelap(p.baju, .8), 0, A - .04, -.27, X]); // kerah
     if (p.jas) { dada(0, 1.66, new T.ConeGeometry(.2, .46, 3).rotateX(Math.PI).scale(1, 1, .25), '#ffffff', .01); if (p.bros) dada(.27, 1.62, bola(.07), '#f2c94c'); const c = gelap(p.baju, .62); pung(0, A - .88, kotak(.035, .8, .04, .01, 1), c); for (const s of [-1, 1]) pung(s * .17, A - .2, kotak(.36, .05, .05, .02, 1), c, .0, s * .5); } if (p.dasi) dada(0, 1.6, kotak(.12, .46, .06, .02, 1), p.dasi, .05);
@@ -48,17 +46,12 @@
     const lk = 1 + (w - 1) * .28, muka = (x, y, tambah = 0) => Math.sqrt(Math.max(.01, R * R - (x / lk) ** 2 - y * y)) + tambah;
     k.push([bola(R, 30, 22), KULIT, 0, 0, 0, 0, 0, 0, [lk, 1, 1]]); if (p.rb !== 'jilbab') for (const s of [-1, 1]) k.push([bola(.13), '#cf9a6c', s * (R * lk - .01), -.04, 0, 0, 0, 0, [.55, 1, .9]]);
     for (const s of [-1, 1]) {
-      const x = s * .22, y = .04; if (p.sipit || p.licik) kd.push([bola(.1, 14, 10), GELAP, x, y, muka(x, y, -.03), 0, 0, 0, [1.1, .45, .6]], [bola(.028), '#fff', x + .05, y + .02, muka(x, y, .03)]); else kd.push([bola(.095, 16, 12), GELAP, x, y, muka(x, y, -.03), 0, 0, 0, [1, 1, .6]], [bola(.032), '#fff', x + .035, y + .04, muka(x, y, .025)]);
-      if (p.licik) kd.push([kotak(.26, .035, .05, .01, 1), GELAP, x, y + .055, muka(x, y, 0)], [kotak(.27, .08, .07, .03, 1), r, x, s > 0 ? .3 : .2, muka(x, .28, -.01), 0, 0, s > 0 ? .25 : 0]);
-      if (p.gl) kd.push([new T.TorusGeometry(.17, .036, 8, 24), GELAP, x * 1.02, y, muka(x, y, .03), 0, s * .22], [kotak(.03, .045, .55, .01, 1), GELAP, s * .5 * lk, y + .02, .36, 0, s * .42]);
-      if (p.rb === 'jilbab') kd.push([new T.TorusGeometry(.14, .02, 6, 12, 1.9), '#2a1d16', x, .14, muka(x, .27, .01), 0, 0, .62]);
+      const x = s * .22, y = .04; if (p.gl) kd.push([new T.TorusGeometry(.17, .036, 8, 24), GELAP, x * 1.02, y, muka(x, y, .03), 0, s * .22], [kotak(.03, .045, .55, .01, 1), GELAP, s * .5 * lk, y + .02, .36, 0, s * .42]);
       if (p.pipi) kd.push([bola(.11 * p.pipi), '#e8604f', s * .41, -.18, muka(s * .41, -.18, -.06 * p.pipi), 0, s * .6, 0, [1, .66, .5]]); if (p.lingkar) for (const q of [0, 1]) kd.push([new T.TorusGeometry(.12 + q * .05, .014, 6, 12, 2.2), '#9a6a5c', x, -.01 - q * .01, muka(x, -.14, .012), .15, s * .3, 3.6]);
       if (p.anting) kd.push([bola(.07), '#f2c94c', s * (R * lk + .01), -.2, .02]); if (p.kabel) kd.push([kotak(.09, .24, .1, .04, 1), '#ffffff', s * (R * lk + .04), -.06, .06]);
-      if (!p.licik && p.rb !== 'jilbab' && !p.sipit) kd.push([kotak(.2, .04, .05, .015, 1), p.rb === 'botak' ? '#4a4a4a' : p.kumis && p.rambut === '#555555' ? '#555' : GELAP, x, .27, muka(x, .27, -.005), -.3, 0, s * -.1]);
     }
     if (p.gl) kd.push([kotak(.13, .035, .04, .01, 1), GELAP, 0, .06, muka(0, .05, .03)]);
-    const mz = muka(0, -.25, .005); if (p.licik) kd.push([bola(.15, 14, 8), '#ffffff', .05, -.24, mz - .05, 0, 0, .25, [1.2, .5, .5]], [new T.TorusGeometry(.17, .022, 6, 14, 3.1), GELAP, .05, -.2, mz + .01, .3, 0, 3.4]);
-    else if (p.bibir) kd.push([new T.TorusGeometry(.14, .038, 8, 16, 2.6), '#c0304f', 0, -.16, mz + .005, .3, 0, 3.41]); else if (p.kumis) kd.push([bola(.2, 14, 8), p.kumis === 1 ? r : p.kumis, 0, -.21, mz - .04, 0, 0, 0, [1.1, .38, .5]]); else kd.push([kotak(.24, .045, .05, .02, 1), GELAP, 0, -.25, mz, .3, 0, .06]);
+    // Mata, alis, mulut, dan tangan ada di raut.js supaya bisa berganti ekspresi.
     // ---- rambut ----
     const tudung = (s = R + .05, sudut = 1.5, miring = -.42, rz = 0) => k.push([new T.SphereGeometry(s, 30, 16, 0, 6.283, 0, sudut), r, 0, .01, -.02, miring, 0, rz, [lk, 1, 1]]), belakang = (y = -.05, s = 1) => k.push([bola(.58), r, 0, y, -.16, 0, 0, 0, [1.12 * lk, s, 1]]);
     const gel = (n, warna, pj = .34) => { for (let i = 0; i < n; i++) kd.push([new T.TorusGeometry(pj, .022, 6, 12, 1.1), warna, -.2 + i * .17, .42 + (i % 2) * .05, .18, -.5, .2, .9]); };

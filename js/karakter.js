@@ -34,15 +34,14 @@
     const b = [[bola(.56), p.bulu, 0, 1.45, -.3, 0, 0, 0, [1, 1.1, .9]], [bola(.42), p.perut, 0, 1.42, -.02, 0, 0, 0, [1, 1.1, .8]],
       [bola(.17), p.bulu, -.38, 1.5, .4], [bola(.17), p.bulu, .38, 1.5, .4], [sil(.13, .15, .75), p.bulu, -.45, 1.55, .08, 1.35], [sil(.13, .15, .75), p.bulu, .45, 1.55, .08, 1.35]];
     const k = [[bola(.62, 24, 18), p.bulu, 0, 0, 0, 0, 0, 0, [1.08, .95, 1]]];
-    const mata = (x, y, z, r) => k.push([bola(r), '#fff', x, y, z], [bola(r * .7), '#1a1410', x * 1.02, y, z + r * .48], [bola(r * .24), '#fff', x * 1.02 + .04, y + r * .35, z + r * 1.08]);
     const helm = () => k.push([new T.SphereGeometry(.68, 24, 12, 0, 6.283, 0, 1.45), p.helm, 0, .1, -.06, -.16], [new T.TorusGeometry(.66, .05, 8, 28), p.aksen, 0, .18, -.05, X - .16], [kotak(.18, .06, 1.05, .03), p.aksen, 0, .78, -.1, -.12],
       [new T.TorusGeometry(.17, .05, 8, 16), '#3a2a1c', -.2, .5, .45, -.7], [new T.TorusGeometry(.17, .05, 8, 16), '#3a2a1c', .2, .5, .45, -.7], [sil(.15, .15, .05), '#8fe6ff', -.2, .5, .45, .87], [sil(.15, .15, .05), '#8fe6ff', .2, .5, .45, .87]);
-    if (p.id === 'bidin') { helm(); mata(-.26, .02, .5, .15); mata(.26, .02, .5, .15); k.push([bola(.3), p.perut, -.26, -.2, .42], [bola(.3), p.perut, .26, -.2, .42], [bola(.08), '#e0607a', 0, -.04, .68], [kotak(.16, .14, .05, .02), '#fff', 0, -.34, .68]);
+    if (p.id === 'bidin') { helm(); k.push([bola(.3), p.perut, -.26, -.2, .42], [bola(.3), p.perut, .26, -.2, .42], [bola(.08), '#e0607a', 0, -.04, .68], [kotak(.16, .14, .05, .02), '#fff', 0, -.34, .68]);
       for (const s of [-1, 1]) k.push([bola(.26), p.bulu, s * .58, .5, -.1, 0, 0, 0, [1, 1, .45]], [bola(.18), '#f2a0a0', s * .58, .5, -.02, 0, 0, 0, [1, 1, .45]]); b.push([bola(.14), p.bulu, 0, 1.2, -.9]); }
-    if (p.id === 'lastri') { helm(); mata(-.25, 0, .5, .15); mata(.25, 0, .5, .15); k.push([bola(.2), '#fff', -.12, -.22, .5], [bola(.2), '#fff', .12, -.22, .5], [bola(.07), '#ff7d9c', 0, -.1, .66], [kotak(.18, .18, .05, .02), '#fff', 0, -.38, .62]);
+    if (p.id === 'lastri') { helm(); k.push([bola(.2), '#fff', -.12, -.22, .5], [bola(.2), '#fff', .12, -.22, .5], [bola(.07), '#ff7d9c', 0, -.1, .66], [kotak(.18, .18, .05, .02), '#fff', 0, -.38, .62]);
       for (const s of [-1, 1]) k.push([bola(.2, 16, 14), p.bulu, s * .3, 1.15, -.1, -.1, 0, -s * .18, [1, 3.4, .55]], [bola(.12, 12, 12), '#ffb3c7', s * .31, 1.15, 0, -.1, 0, -s * .18, [1, 3.9, .5]]); b.push([bola(.25), '#fff', 0, 1.2, -.85]); }
-    if (p.id === 'togar') { helm(); for (const s of [-1, 1]) { k.push([bola(.26), p.bulu, s * .36, .5, .22]); mata(s * .37, .53, .34, .18); k.push([bola(.1), '#f08a7a', s * .5, -.12, .4]); } k.push([bola(.48), p.perut, 0, -.22, .2, 0, 0, 0, [1.15, .6, 1]], [new T.TorusGeometry(.34, .035, 6, 20, Math.PI), '#4a2a1a', 0, -.06, .5, .25, 0, Math.PI]); }
-    if (p.id === 'jalu') { helm(); mata(-.27, .05, .48, .14); mata(.27, .05, .48, .14); k.push([new T.ConeGeometry(.2, .5, 14), '#ffb01f', 0, -.08, .78, X], [bola(.13), '#e02b2b', -.09, -.32, .6, 0, 0, 0, [.8, 1.4, .7]], [bola(.13), '#e02b2b', .09, -.32, .6, 0, 0, 0, [.8, 1.4, .7]]);
+    if (p.id === 'togar') { helm(); for (const s of [-1, 1]) { k.push([bola(.26), p.bulu, s * .36, .5, .22]); k.push([bola(.1), '#f08a7a', s * .5, -.12, .4]); } k.push([bola(.48), p.perut, 0, -.22, .2, 0, 0, 0, [1.15, .6, 1]]); }
+    if (p.id === 'jalu') { helm(); k.push([new T.ConeGeometry(.2, .5, 14), '#ffb01f', 0, -.08, .78, X], [bola(.13), '#e02b2b', -.09, -.32, .6, 0, 0, 0, [.8, 1.4, .7]], [bola(.13), '#e02b2b', .09, -.32, .6, 0, 0, 0, [.8, 1.4, .7]]);
       for (let i = 0; i < 4; i++) k.push([bola(.2), '#e8242b', 0, .9 - i * .06, .28 - i * .26, 0, 0, 0, [.5, 1.3, .9]]); ['#1d8f6a', '#e8502e', '#ffc53d', '#2f62c9', '#7b4fc9'].forEach((w, i) => b.push([bola(.16), w, (i - 2) * .17, 1.75, -1.05, .7, 0, -(i - 2) * .25, [.7, 3.4, .5]])); }
     return [gabung(b), gabung(k)];
   }
@@ -53,8 +52,7 @@
     const c1 = '#7d3f14', c2 = '#a65a20', c3 = '#5a2b0c', b = [[bola(.72, 30, 20), c1, 0, .1, -.35, -.08, 0, 0, [.95, .6, 1.95]], [bola(.66, 26, 18), c2, 0, .3, .75, .1, 0, 0, [1.05, .62, .85]]], bd = [], k = [[bola(.5, 26, 18), c2, 0, 0, 0, 0, 0, 0, [1.08, .95, .9]]], kd = [];
     for (let i = 0; i < 5; i++) bd.push([new T.TorusGeometry(.66 - i * .07, .035, 6, 26), c3, 0, .09, -.35 - i * .24, 0, 0, 0, [1, .62, 1]]); bd.push([bola(.3), '#f0c98a', 0, .58, .8, .2, 0, 0, [1.3, .3, .8]]);
     const kaki = (x, z, a) => { const c = new T.CatmullRomCurve3([[x * .5, -.1, z], [x * 1.15, -.15, z + a * .2], [x * 1.3, -.7, z + a * .5], [x * 1.45, -.95, z + a * .75]].map(q => new T.Vector3(...q))); b.push([new T.TubeGeometry(c, 12, .065, 7), c3]); }; for (const s of [-1, 1]) { kaki(s, .7, .5); kaki(s, 0, -.1); kaki(s, -.7, -.7); }
-    for (const s of [-1, 1]) { kd.push([bola(.19, 18, 14), '#ffffff', s * .23, .14, .34], [bola(.1, 14, 10), '#1d1a18', s * .22, .13, .49], [bola(.035), '#fff', s * .22 + .04, .18, .57], [new T.TubeGeometry(new T.CatmullRomCurve3([[s * .14, .4, .1], [s * .4, 1, .3], [s * .9, 1.25, .2], [s * 1.3, 1.1, -.3]].map(q => new T.Vector3(...q))), 20, .032, 6), c3]); }
-    kd.push([new T.TorusGeometry(.2, .035, 7, 16, 2.7), '#3a1a08', 0, -.06, .42, .25, 0, 3.36], [kotak(.13, .12, .05, .02), '#fff', 0, -.24, .43]); // gigi seri
+    for (const s of [-1, 1]) { kd.push([new T.TubeGeometry(new T.CatmullRomCurve3([[s * .14, .4, .1], [s * .4, 1, .3], [s * .9, 1.25, .2], [s * 1.3, 1.1, -.3]].map(q => new T.Vector3(...q))), 20, .032, 6), c3]); }
     k.push([sil(.33, .36, .32, 20), '#17171b', 0, .5, -.06, -.12]); // peci
     return [gabung(b), gabung(k), gabung(bd), gabung(kd)];
   }
@@ -89,7 +87,13 @@
       vertexShader: 'varying vec3 n,v,p;void main(){vec4 m=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-m.xyz;p=position;gl_Position=projectionMatrix*m;}',
       fragmentShader: 'varying vec3 n,v,p;uniform float t,a;void main(){float f=pow(1.-abs(dot(normalize(n),normalize(v))),2.4);float w=.5+.5*sin(p.y*3.+p.x*2.+t*5.);vec3 c=mix(vec3(.2,.75,1.),vec3(.9,.55,1.),w*.5);float s=smoothstep(.965,1.,dot(normalize(n),normalize(vec3(-.4,.7,.6))));gl_FragColor=vec4(c*(.6+f*1.7)+s,(.08+f*.85+s)*a);}' }));
     perisai.position.y = 1.3; perisai.visible = false; g.add(perisai);
-    return { g, isi, poros, dalam, kepala, roda, syal, api, mA, perisai, p, terbang };
+    // Wajah dan tangan: bentuknya ditukar sesuai ekspresi, dibuat sekali lalu disimpan
+    const wajah = new T.Mesh(new T.BufferGeometry(), lembutM), simpan = {}; kepala.add(wajah); let lengan = null, tepiL = null;
+    if (p.manusia) { lengan = new T.Mesh(new T.BufferGeometry(), lembutM); lengan.castShadow = true; tepiL = new T.Mesh(lengan.geometry, mGaris); dalam.add(lengan, tepiL); }
+    const r = { g, isi, poros, dalam, kepala, roda, syal, api, mA, perisai, p, terbang, rautKini: '', poseKini: '', kepalaY: kepala.position.y,
+      raut(e) { if (e === r.rautKini) return false; r.rautKini = e; wajah.geometry = simpan[e] = simpan[e] || gabung(RAUT.wajah(p, e)); return true; },
+      pose(n) { if (!lengan || n === r.poseKini) return; r.poseKini = n; const q = simpan['t' + n] = simpan['t' + n] || (() => { const a = gabung(RAUT.tangan(p, n)); return [a, garis(a, .05).geometry]; })(); lengan.geometry = q[0]; tepiL.geometry = q[1]; } };
+    r.raut('biasa'); r.pose('setir'); return r;
   }
   window.KARAKTER = { PEMBALAP, buat };
 })();

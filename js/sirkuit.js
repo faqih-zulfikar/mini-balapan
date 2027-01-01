@@ -78,5 +78,18 @@
     teks: { hantam: 'PAKET JATUH', kenaHantam: 'KETIBAN PAKET!', guling: 'BAN TRUK MENGGELINDING: LOMPAT!', kenaGuling: 'KELINDAS BAN TRUK!', licin: 'LICIN! TUMPAHAN OLI', gerbang: 'GRAND PRIX SEMANGGI', cap: 'COD!' },
     warna: { tepi: '#0b6b48', gerbang: '#0b6b48', cairan: '#23232b' }, moral: [[180, -1], [750, -1], [1010, -1], [1560, -1]],
     papan: [['SALAH KELUAR?\nPUTAR LAGI', 690, '#ffc928', '#1a1a1a'], ['GANJIL GENAP\nMAP GANJIL SAJA', 1060, '#2e66b8', '#fff'], ['MACET ADALAH\nUJIAN KESABARAN', 1500, '#d8453a', '#fff']] };
-  G.SIRKUIT = { MEJA, KEMENKEU, daftar: [MEJA, KEMENKEU, MONAS, GBK, SEMANGGI] };
+  // Kamar Mainan di malam hari: kereta mainan memotong lintasan di dua tempat, dan ada terowongan berlampu.
+  const MAINAN = { id: 'mainan', nama: 'Kamar Mainan', rekor: 'bl_mainan_rekor', utara: true, malam: true, terowongan: [1245, 1322], rel: [150, 292, -30, 60, 28],
+    titik: G.LINTASAN.sudut([[-290, 60], [-290, -190, 70], [-60, -190, 60], [-60, -20, 55], [90, -20, 55], [90, -220, 60], [300, -220, 65], [300, 210, 80], [80, 240, 62], [80, 100, 50], [-110, 100, 50], [-110, 240, 60], [-290, 240, 62]], .72),
+    PINTAS: { a: 985, b: 1165, sekat: 10, lebar: 11 }, menu: { kam: 195, kart: 198, ke: 250, d: -10 },
+    FITUR: {
+      ramp: [{ s: 62, p: 9, t: 2.6, d: 0, l: 4.2 }, { s: 655, p: 9, t: 2.6, d: 0, l: 4.2 }, { s: 1440, p: 9, t: 2.6, d: 0, l: 4.2 }],
+      strip: [{ s: 25, d: 5 }, { s: 235, d: 3 }, { s: 635, d: 0 }, { s: 805, d: 4 }, { s: 1035, d: 15 }, { s: 1090, d: 15 }, { s: 1250, d: -3 }, { s: 1420, d: 0 }, { s: 1560, d: -4 }],
+      ambil: ambil([[110, -4], [320, 4], [500, -4], [690, 4], [890, 0], [1060, 15], [1120, -4], [1340, 4], [1530, 3]], [150, 390, 770, 1200, 1485]),
+      kopi: [{ s: 205, d: 4, r: 3.2 }, { s: 480, d: -4, r: 3.2 }, { s: 1010, d: -3.5, r: 3.4 }, { s: 1225, d: 3.5, r: 3.2 }, { s: 1595, d: 4.5, r: 3 }],
+      kucing: [{ s: 250, sisi: -1 }, { s: 1385, sisi: 1 }], stempel: [{ s: 440, d: -4.2 }, { s: 735, d: 4.2 }], pensil: [{ s: 570 }], kereta: [{ s: 854 }, { s: 944 }] },
+    teks: { hantam: 'BALOK JATUH', kenaHantam: 'KETIBAN BALOK!', guling: 'KRAYON MENGGELINDING: LOMPAT!', kenaGuling: 'KELINDAS KRAYON!', licin: 'LICIN! SUSU TUMPAH', gerbang: 'GRAND PRIX MAINAN', cap: 'AWAS!' },
+    warna: { tepi: '#7a3fd0', gerbang: '#5a2bb0', cairan: '#dfe6f5' }, moral: [[310, -1], [1130, -1], [1545, -1]],
+    papan: [['JAM TIDUR\nDILARANG NGEBUT', 520, '#ffc928', '#1a1a1a'], ['AWAS\nKERETA MAINAN', 800, '#d8453a', '#fff'], ['BERESKAN MAINAN\nSEBELUM APEL', 1600, '#2f8f5b', '#fff']] };
+  G.SIRKUIT = { MEJA, KEMENKEU, daftar: [MEJA, KEMENKEU, MONAS, GBK, SEMANGGI, MAINAN] };
 })(typeof window === 'undefined' ? globalThis : window);

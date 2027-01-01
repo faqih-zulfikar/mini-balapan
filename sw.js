@@ -1,6 +1,6 @@
 // Dibuat oleh scripts/pwa.mjs. Jangan diedit langsung.
 // Halaman dan skripnya selalu diambil dari satu simpanan yang sama, supaya versi lama dan baru tidak tercampur.
-const CACHE = 'balapan-lucu-6933dca409', INTI = ["index.html","manifest.webmanifest","js/alat.js","js/arena-kemenkeu.js","js/arena-kota.js","js/arena.js","js/karakter.js","js/kemenkeu.js","js/kontrol.js","js/landmark.js","js/lintasan.js","js/main.js","js/online.js","js/pasang.js","js/pegawai.js","js/pesan.js","js/senjata.js","js/sirkuit.js","js/suara.js","js/tegak.js","js/three.min.js","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png"];
+const CACHE = 'balapan-lucu-0df1227b7c', INTI = ["index.html","manifest.webmanifest","js/alat.js","js/arena-kemenkeu.js","js/arena-kota.js","js/arena-mainan.js","js/arena.js","js/karakter.js","js/kemenkeu.js","js/kontrol.js","js/landmark.js","js/lintasan.js","js/main.js","js/online.js","js/pasang.js","js/pegawai.js","js/pesan.js","js/raut.js","js/senjata.js","js/sifat.js","js/sirkuit.js","js/suara.js","js/tegak.js","js/three.min.js","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png"];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(INTI.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('balapan-lucu-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
