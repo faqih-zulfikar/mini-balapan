@@ -16,9 +16,9 @@ Main langsung: https://faqih-zulfikar.github.io/mini-balapan/ (tayang otomatis s
 - Dari alamat GitHub Pages game bisa dipasang dan dimainkan tanpa internet (kecuali Main Bareng). Android, Chrome, dan Edge: tombol Pasang di menu. iPhone dan iPad: Bagikan > Tambahkan ke Layar Utama. Tidak tersedia di Blogspot.
 - `sw.js` dibuat oleh `scripts/pwa.mjs` dan dibuat ulang otomatis setiap kali tayang. Jangan diedit langsung.
 
-## Server Main Bareng
+## Server Main Bareng (tayang sejak 2027-01-01)
 
-Ruangnya ada di `20. Kota Plat Merah/server/src/gokart.js` (satu server dengan Kota Plat Merah dan Ojol Rush). Uji di laptop: di folder server jalankan `npx wrangler dev --port 8787 --var UJI:1`, lalu `node uji/gokart.test.mjs`. Menayangkannya memperbarui server bersama, jadi selalu minta persetujuan dulu.
+Main Bareng hanya diterima dari mini-balapan.blogspot.com dan faqih-zulfikar.github.io (`ASAL_GOKART` di `wrangler.jsonc`). Ruangnya ada di `20. Kota Plat Merah/server/src/gokart.js` (satu server dengan Kota Plat Merah dan Ojol Rush). Uji di laptop: di folder server jalankan `npx wrangler dev --port 8787 --var UJI:1`, lalu `node uji/gokart.test.mjs`. Menayangkannya memperbarui server bersama, jadi selalu minta persetujuan dulu.
 
 ## Menayangkan di mini-balapan.blogspot.com
 
