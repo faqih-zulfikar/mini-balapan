@@ -11,19 +11,21 @@
   const bola = (r, a = 20, b = 14) => new T.SphereGeometry(r, a, b), sil = (a, b, h, n = 18) => new T.CylinderGeometry(a, b, h, n);
   const X = Math.PI / 2;
   const catM = new T.MeshStandardMaterial({ vertexColors: true, roughness: .32, metalness: .08, envMapIntensity: 1.1 });
-  const lembutM = new T.MeshStandardMaterial({ vertexColors: true, roughness: .85, envMapIntensity: .7 });
+  // Arsiran dua nada seperti gambar Fight Club: sisi terang dan sisi teduh dengan batas tegas.
+  const nada = new T.DataTexture(new Uint8Array([104, 104, 104, 150, 255, 255, 255, 255]), 8, 1, T.RedFormat); nada.minFilter = nada.magFilter = T.NearestFilter; nada.needsUpdate = true;
+  const toon = o => new T.MeshToonMaterial(Object.assign({ gradientMap: nada, color: '#c4c0bd' }, o)), lembutM = toon({ vertexColors: true });
   const gRoda = gabung([[new T.TorusGeometry(.42, .24, 12, 22), '#23252b', 0, 0, 0, 0, X], [sil(.36, .36, .36), '#e9edf0', 0, 0, 0, 0, 0, X], [sil(.24, .24, .44), '#26d0ce', 0, 0, 0, 0, 0, X], [sil(.1, .1, .5), '#fff', 0, 0, 0, 0, 0, X]]);
   function badan(p) {
     return gabung([
       [kotak(1.9, .42, 3.5, .2), p.kart, 0, .55, .05], [kotak(1.25, .5, 1.4, .24), p.kart, 0, .82, 1.15, .14], [kotak(.5, .12, 1.3, .05), p.aksen, 0, 1.08, 1.12, .14],
       [kotak(2.3, .26, .45, .12), p.aksen, 0, .5, 1.95], [kotak(.5, .55, 1.5, .22), p.kart, -1.05, .72, -.1], [kotak(.5, .55, 1.5, .22), p.kart, 1.05, .72, -.1],
       [kotak(.52, .1, 1.1, .04), p.aksen, -1.05, 1, -.1], [kotak(.52, .1, 1.1, .04), p.aksen, 1.05, 1, -.1],
-      [kotak(1.3, 1, .35, .16), '#2b2f3a', 0, 1.15, -.95, -.15], [kotak(1.7, .62, .7, .18), '#434955', 0, .85, -1.45],
-      [kotak(2.3, .22, .35, .1), '#d5dae0', 0, .5, -1.95], [kotak(.14, .75, .3, .05), '#2b2f3a', -.8, 1.35, -1.65], [kotak(.14, .75, .3, .05), '#2b2f3a', .8, 1.35, -1.65],
+      [kotak(1.3, .62, .3, .14), '#2b2f3a', 0, 1, -.98, -.15], [kotak(1.7, .62, .7, .18), '#434955', 0, .85, -1.45],
+      [kotak(2.3, .22, .35, .1), '#d5dae0', 0, .5, -1.95], [kotak(.14, .4, .3, .05), '#2b2f3a', -.95, 1.1, -1.7], [kotak(.14, .4, .3, .05), '#2b2f3a', .95, 1.1, -1.7],
       // sayap belakang dari penggaris kayu
-      [kotak(2.7, .14, .75, .06), '#f0b24a', 0, 1.78, -1.75, .18], ...[-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map(i => [new T.BoxGeometry(.04, .03, i % 5 ? .2 : .36), '#4a2d10', i * .23, 1.84, -1.95, .18]),
+      [kotak(2.7, .13, .6, .05), '#f0b24a', 0, 1.32, -1.8, .18], ...[-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map(i => [new T.BoxGeometry(.04, .03, i % 5 ? .2 : .36), '#4a2d10', i * .23, 1.38, -1.96, .18]),
       [sil(.2, .25, .6), '#c9ced6', -.72, .62, -1.95, X], [sil(.2, .25, .6), '#c9ced6', .72, .62, -1.95, X], [sil(.14, .14, .62), '#111', -.72, .62, -1.97, X], [sil(.14, .14, .62), '#111', .72, .62, -1.97, X],
-      [bola(.17), '#fff6c8', -.75, .68, 2.05], [bola(.17), '#fff6c8', .75, .68, 2.05], [new T.TorusGeometry(.3, .06, 8, 18), '#222', 0, 1.35, .62, -.6],
+      [bola(.17), '#fff6c8', -.75, .68, 2.05], [bola(.17), '#fff6c8', .75, .68, 2.05], [new T.TorusGeometry(.3, .06, 8, 18), '#222', 0, 1.46, .64, -.6],
       [kotak(.34, .16, .08, .04), '#ff3131', -.85, .78, -1.83], [kotak(.34, .16, .08, .04), '#ff3131', .85, .78, -1.83],
       [sil(.07, .07, 2.5), '#555', 0, .45, 1.2, 0, 0, X], [sil(.07, .07, 2.5), '#555', 0, .5, -1.2, 0, 0, X]]);
   }
@@ -71,14 +73,15 @@
     let kepala, terbang = null;
     if (p.terbang) { terbang = buatKecoa(p, dalam, tambah); kepala = terbang.kepala; }
     else {
-      const gK = badan(p), [gb, gk, gbd, gkd] = orang(p); tambah(gK, catM); dalam.add(garis(gK, .03)); tambah(gb, lembutM); dalam.add(garis(gb, .036)); if (gbd) tambah(gbd, lembutM);
-      kepala = new T.Group(); kepala.position.set(0, p.manusia ? 2.3 + ((p.tg || 1) - 1) * .5 : 2.28, -.2); dalam.add(kepala); for (const q of [gk, gkd]) if (q) { const m = new T.Mesh(q, lembutM); m.castShadow = true; kepala.add(m); } kepala.add(garis(gk, p.manusia ? .038 : .02));
+      const gK = badan(p), [gb, gk, gbd, gkd, kain] = orang(p); if (kain) { tambah(kain, toon({ map: PEGAWAI.batik(p) })); dalam.add(garis(kain, .05)); } tambah(gK, catM); dalam.add(garis(gK, .03)); tambah(gb, lembutM); dalam.add(garis(gb, p.manusia ? .05 : .036)); if (gbd) tambah(gbd, lembutM);
+      kepala = new T.Group(); kepala.position.set(0, p.manusia ? p.atas + .52 : 2.28, -.2); dalam.add(kepala); for (const q of [gk, gkd]) if (q) { const m = new T.Mesh(q, lembutM); m.castShadow = true; kepala.add(m); } kepala.add(garis(gk, p.manusia ? .055 : .035));
     }
     const roda = [[-1.2, .6, 1.25], [1.2, .6, 1.25], [-1.25, .64, -1.25], [1.25, .64, -1.25]].map((r, i) => { const a = new T.Group(); a.position.set(...r); const o = new T.Mesh(gRoda, catM); o.castShadow = true; if (i > 1) o.scale.set(1.25, 1.06, 1.06); a.add(o); if (!terbang) dalam.add(a); return { a, o }; });
     const plat = new T.Mesh(new T.PlaneGeometry(.95, .36), new T.MeshStandardMaterial({ map: tulisan(p.plat, { w: 256, h: 96, latar: '#c4161c', warna: '#fff', ukuran: 56, tepi: '#fff' }), roughness: .5 })); plat.position.set(0, .93, -1.84); plat.rotation.y = Math.PI; if (terbang) plat.position.set(0, 1.2, -2); dalam.add(plat);
-    const mS = new T.MeshStandardMaterial({ color: new T.Color(p.syal).multiplyScalar(.78), roughness: .9 }), syal = []; let induk = dalam;
-    const leher = new T.Mesh(new T.TorusGeometry(.38, .14, 10, 20), mS); leher.rotation.x = X; leher.position.set(0, 1.86, -.25); if (terbang) { leher.position.set(0, 1.95, 1.15); leher.rotation.x = 0; } dalam.add(leher);
-    for (let i = 0; i < 6; i++) { const q = new T.Group(); q.position.set(i ? 0 : .22, i ? 0 : terbang ? 2.35 : 1.9, i ? -.36 : terbang ? .9 : -.55); const m = new T.Mesh(kotak(.42 - i * .02, .07, .42, .03, 1), mS); m.position.z = -.18; m.castShadow = true; q.add(m); induk.add(q); induk = q; syal.push(q); }
+    if (p.cap) { const [s, w] = p.cap, c = new T.Mesh(new T.PlaneGeometry(.92, .46), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, map: kanvas(256, 128, x => { x.font = '900 100px Arial Black,Arial'; while (x.measureText(s).width > 236) x.font = '900 ' + (parseInt(x.font.split(' ')[1]) - 4) + 'px Arial Black,Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = w; x.fillText(s, 128, 68); }) })); c.position.set(0, p.atas - .46, -.775); c.rotation.y = Math.PI; dalam.add(c); } // tulisan punggung
+    const mS = new T.MeshStandardMaterial({ color: new T.Color(p.syal || '#fff').multiplyScalar(.78), roughness: .9 }), syal = []; let induk = dalam;
+    const leher = new T.Mesh(new T.TorusGeometry(.38, .14, 10, 20), mS); leher.rotation.x = X; leher.position.set(0, 1.86, -.25); if (terbang) { leher.position.set(0, 1.95, 1.15); leher.rotation.x = 0; } if (!p.manusia) dalam.add(leher); // pegawai memakai kerah, bukan syal
+    if (!p.manusia) for (let i = 0; i < 6; i++) { const q = new T.Group(); q.position.set(i ? 0 : .22, i ? 0 : terbang ? 2.35 : 1.9, i ? -.36 : terbang ? .9 : -.55); const m = new T.Mesh(kotak(.42 - i * .02, .07, .42, .03, 1), mS); m.position.z = -.18; m.castShadow = true; q.add(m); induk.add(q); induk = q; syal.push(q); }
     const mA = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false });
     const gA = new T.ConeGeometry(.24, 2.2, 14, 1, true); gA.translate(0, 1.1, 0); gA.rotateX(-X);
     const api = [-.72, .72].map(x => { const a = new T.Mesh(gA, mA); a.position.set(terbang ? x * .5 : x, terbang ? 1.5 : .62, -2.2); dalam.add(a); const b = new T.Mesh(gA, mA.clone()); b.scale.set(.5, .5, .6); a.add(b); return a; });
