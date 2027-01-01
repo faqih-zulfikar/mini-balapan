@@ -10,7 +10,7 @@ const akar = join(dirname(fileURLToPath(import.meta.url)), '..'), baca = f => re
 const sri = 'sha384-' + createHash('sha384').update(readFileSync(join(akar, 'js/three.min.js'))).digest('base64');
 // three.js dimuat lewat elemen skrip biasa: browser boleh membatalkan skrip luar yang ditulis dengan document.write.
 let kode = '';
-const tubuh = baca('index.html').replace(/<!-- PWA[\s\S]*?<!-- \/PWA -->\s*/g, '').replace(/<script src="(js\/[^"]+)"><\/script>\s*/g, (_, f) => { if (!f.endsWith('three.min.js')) kode += baca(f) + '\n;'; return ''; });
+const tubuh = baca('index.html').replace(/<!-- PWA[\s\S]*?<!-- \/PWA -->\s*/g, '').replace(/<script src="(js\/[^"]+)"><\/script>\s*/g, (_, f) => { if (/(bumper|lacak)\.js$/.test(f)) return '<script>' + baca(f) + '</script>'; /* keduanya jalan lebih dulu, tidak menunggu three.js */ if (!f.endsWith('three.min.js')) kode += baca(f) + '\n;'; return ''; }).replace(/media\/bumper\./g, 'https://faqih-zulfikar.github.io/ss-racing/media/bumper.'); // Blogger tidak bisa menyimpan video
 const pemuat = `<script>function jalankanGame(){${kode.replace(/<\/script/gi, '<\\/script')}}
 (function muat(i){var u=['https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js','https://unpkg.com/three@0.149.0/build/three.min.js'],s=document.createElement('script');
 if(!u[i]){document.getElementById('muat').textContent='Gagal memuat. Periksa internet lalu muat ulang halaman.';return}

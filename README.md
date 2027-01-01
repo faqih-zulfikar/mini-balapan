@@ -43,6 +43,8 @@ Ulangi setiap kali game berubah. `dist/uji-blogger.html` adalah halaman yang sam
 - `js/kemenkeu.js`: bangunan kompleks, disalin dari folder 18 (asalnya folder 20, denah mengikuti foto udara yang diluruskan). Diubah sedikit: gedung utara digeser 6 m ke barat supaya lintasan muat
 - `js/pegawai.js`, `js/karakter.js`: pembalap dan gokart
 - `js/kontrol.js`: gambar keyboard setelah Mulai ditekan; salinan dari folder 18, labelnya ada di `js/main.js`
+- `js/bumper.js`, `media/`: video pembuka sebelum menu. Videonya dibuat dengan `video/alat/rakit.js`; di Blogspot diambil dari GitHub Pages, jadi unggah ke GitHub dulu baru tempel temanya
+- `js/lacak.js`: statistik anonim untuk Dasbor Game, bisa dimatikan pemain di menu dan layar jeda
 - `js/tegak.js`: layar mendatar dan ukuran tombol sentuh; `js/pasang.js`: pemasangan PWA
 - `js/suara.js`: suara dan musik
 - `js/main.js`: fisika, lawan, kamera, tampilan, menu

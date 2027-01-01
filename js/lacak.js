@@ -1,0 +1,36 @@
+/* ========== Statistik pemakaian anonim, dibaca di Dasbor Game (folder 22) ==========
+   Dicatat: ID perangkat acak, mode dan sirkuit, hasilnya, jenis perangkat, dan pesan galat program.
+   Tidak dicatat: nama, kode ruang. Bisa dimatikan di menu dan layar jeda; pilihan "Mati" di Office Rush ikut dihormati.
+   Tidak berjalan di laptop pengembang dan di dalam Claude. Dimuat paling awal supaya galat saat memuat ikut tercatat.
+   Asalnya folder 18 (js/lacak.js). Server: public.or_rekam, folder 11, kode game ss. */
+window.LACAK=(()=>{'use strict';
+const G='ss',KUNCI='bl_an',
+  URL_='https://tgykhqvymgabzwfpfhsi.supabase.co/rest/v1/rpc/or_rekam',KEY='sb_publishable_nD-dFjO47XaCkl6EMNEk2w_kqO2wT2K';
+const acak=()=>(Math.random().toString(36).slice(2,8)+Date.now().toString(36)).slice(0,16),sid=acak(),simpan=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},baca=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let q=[],did='',pilih=null,nGalat=0,kini=null;const sudah=new Set();
+/* di dalam situs lain pilihan pemain tidak terbaca, jadi tidak dicatat */
+let asing=false;if(window.parent!==window)try{void window.parent.location.pathname}catch(e){asing=true}
+const mati=asing||!/^https?:$/.test(location.protocol)||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!window.LACAK_UJI||!!window.claude||/claude/.test(location.hostname);
+const boleh=()=>{const v=pilih??baca(KUNCI);if(v!=null)return v!=='0';try{return JSON.parse(baca('officeRush.v1')||'{}').an!==false}catch(e){return true}};
+const id=()=>{if(did)return did;const d=baca('bl_did');if(/^[a-z0-9]{6,24}$/.test(d||''))return did=d;did=acak();simpan('bl_did',did);return did};
+const plat=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches&&!document.fullscreenElement?'pwa':/blogspot/.test(location.hostname)?'blog':'web',alat=matchMedia('(pointer:coarse)').matches?(Math.min(screen.width,screen.height)>=600?'tablet':'hp'):'laptop';
+function catat(ev,data){if(mati||!boleh())return;q.push({g:G,did:id(),sid,ev,plat,alat,data:data||null,t:Date.now()});if(q.length>=20)kirim()}
+function kirim(){if(!boleh())q=[];while(q.length){const p=q.splice(0,40).map(({t,...e})=>({...e,dt:Math.max(0,Math.round((Date.now()-t)/1000))}));
+  try{fetch(URL_,{method:'POST',keepalive:true,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p})}).catch(()=>{})}catch(e){}}}
+/* bagian alamat setelah ? atau # dibuang karena bisa memuat kode ruang; paling banyak 5 galat berbeda per kunjungan */
+function galat(p,b){p=String(p||'?').replace(/[?#]\S*/g,'').slice(0,160);b=String(b||'').slice(0,60);if(/^ResizeObserver loop/.test(p)||nGalat>=5||sudah.has(p+b))return;sudah.add(p+b);nGalat++;catat('galat',{p,b})}
+addEventListener('error',e=>{if(e.message)galat(e.message,(e.filename||'').split(/[?#]/)[0].split('/').pop()+':'+(e.lineno||0))});
+addEventListener('unhandledrejection',e=>{const r=e.reason;galat(r&&r.name?r.name+': '+r.message:r,'janji')});
+addEventListener('pagehide',kirim);document.addEventListener('visibilitychange',()=>{if(document.hidden)kirim()});
+setInterval(kirim,15000);setInterval(()=>{if(!document.hidden)catat('detak',kini?{m:kini.m}:null)},60000);
+/* satu permainan: mulai(mode), lalu selesai(hasil) atau keluar(). tetap = permainannya lanjut (jelajah: satu mulai, banyak orderan) */
+const lama=()=>kini?{m:kini.m,dur:Math.round((Date.now()-kini.t)/1000)}:{};
+function mulai(m,d){keluar();kini={m,t:Date.now()};catat('mulai',{m,...d})}
+function selesai(d,tetap){if(!kini)return;catat('selesai',{...lama(),...d});if(!tetap)kini=null;kirim()}
+function keluar(d){if(!kini)return;catat('keluar',{...lama(),...d});kini=null;kirim()}
+/* pilihan pemain: tombol data-lacak di menu dan jeda */
+function papan(){document.querySelectorAll('[data-lacak]').forEach(b=>{b.textContent='Statistik: '+(boleh()?'aktif':'mati');b.title='Statistik anonim: kode perangkat acak, mode, hasil, jenis perangkat, dan pesan galat. Nama dan kode ruang tidak dikirim.';b.setAttribute('aria-pressed',boleh());b.onclick=()=>atur(!boleh())})}
+function atur(v){pilih=v?'1':'0';simpan(KUNCI,pilih);if(!v)q=[];papan()}
+document.readyState==='loading'?addEventListener('DOMContentLoaded',papan):papan();
+catat('buka',{w:innerWidth,h:innerHeight});
+return{catat,kirim,galat,mulai,selesai,keluar,boleh,atur}})();

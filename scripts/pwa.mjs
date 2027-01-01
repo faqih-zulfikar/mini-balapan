@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const akar = join(dirname(fileURLToPath(import.meta.url)), '..'), isi = d => readdirSync(join(akar, d)).sort().map(f => d + '/' + f);
-const berkas = ['index.html', 'manifest.webmanifest', ...isi('js'), ...isi('icons')], h = createHash('sha256'); for (const f of berkas) h.update(f).update(readFileSync(join(akar, f)));
+const berkas = ['index.html', 'manifest.webmanifest', ...isi('js'), ...isi('icons'), 'media/bumper.jpg'], h = createHash('sha256'); for (const f of berkas) h.update(f).update(readFileSync(join(akar, f)));
 writeFileSync(join(akar, 'sw.js'), `// Dibuat oleh scripts/pwa.mjs. Jangan diedit langsung.
 // Halaman dan skripnya selalu diambil dari satu simpanan yang sama, supaya versi lama dan baru tidak tercampur.
 const CACHE = 'balapan-lucu-${h.digest('hex').slice(0, 10)}', INTI = ${JSON.stringify(berkas)};
