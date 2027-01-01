@@ -1,15 +1,16 @@
 // Membangun tema Blogger untuk mini-balapan.blogspot.com. Seluruh game ditanam di tema;
 // hanya three.js yang diambil dari jsDelivr (versi sama, dikunci dengan sidik SRI).
 // Setiap kali game berubah: `node scripts/blogger.mjs`, lalu tempel ulang dist/tema-blogger.xml.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const akar = join(dirname(fileURLToPath(import.meta.url)), '..'), baca = f => readFileSync(join(akar, f), 'utf8');
+{ const k = join(akar, '../18. Ojol Rush/js/kontrol.js'); if (existsSync(k)) copyFileSync(k, join(akar, 'js/kontrol.js')); } // gambar keyboard: satu sumber untuk semua game
 const sri = 'sha384-' + createHash('sha384').update(readFileSync(join(akar, 'js/three.min.js'))).digest('base64');
 // three.js dimuat lewat elemen skrip biasa: browser boleh membatalkan skrip luar yang ditulis dengan document.write.
 let kode = '';
-const tubuh = baca('index.html').replace(/<script src="(js\/[^"]+)"><\/script>\s*/g, (_, f) => { if (!f.endsWith('three.min.js')) kode += baca(f) + '\n;'; return ''; });
+const tubuh = baca('index.html').replace(/<!-- PWA[\s\S]*?<!-- \/PWA -->\s*/g, '').replace(/<script src="(js\/[^"]+)"><\/script>\s*/g, (_, f) => { if (!f.endsWith('three.min.js')) kode += baca(f) + '\n;'; return ''; });
 const pemuat = `<script>function jalankanGame(){${kode.replace(/<\/script/gi, '<\\/script')}}
 (function muat(i){var u=['https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js','https://unpkg.com/three@0.149.0/build/three.min.js'],s=document.createElement('script');
 if(!u[i]){document.getElementById('muat').textContent='Gagal memuat. Periksa internet lalu muat ulang halaman.';return}

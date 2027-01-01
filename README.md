@@ -10,6 +10,12 @@ Gokart 3D, 3 putaran, 4 pembalap. Buka `index.html` di Chrome atau Edge (tidak p
 
 Main langsung: https://faqih-zulfikar.github.io/mini-balapan/ (tayang otomatis setiap push ke `main`).
 
+## HP, tablet, dan pemasangan (PWA)
+
+- Balapan selalu mendatar. Gas jalan sendiri; tahan tepi kiri atau kanan layar untuk belok, tombol lain di kedua sisi. Ketuk tombol barang untuk melempar ke depan, tahan sebentar lalu lepas untuk ke belakang (Gumpalan Revisi).
+- Dari alamat GitHub Pages game bisa dipasang dan dimainkan tanpa internet (kecuali Main Bareng). Android, Chrome, dan Edge: tombol Pasang di menu. iPhone dan iPad: Bagikan > Tambahkan ke Layar Utama. Tidak tersedia di Blogspot.
+- `sw.js` dibuat oleh `scripts/pwa.mjs` dan dibuat ulang otomatis setiap kali tayang. Jangan diedit langsung.
+
 ## Server Main Bareng
 
 Ruangnya ada di `20. Kota Plat Merah/server/src/gokart.js` (satu server dengan Kota Plat Merah dan Ojol Rush). Uji di laptop: di folder server jalankan `npx wrangler dev --port 8787 --var UJI:1`, lalu `node uji/gokart.test.mjs`. Menayangkannya memperbarui server bersama, jadi selalu minta persetujuan dulu.
@@ -32,5 +38,7 @@ Ulangi setiap kali game berubah. `dist/uji-blogger.html` adalah halaman yang sam
 - `js/senjata.js`: barang serangan; `js/online.js`: sambungan ruang; `js/pesan.js`: pesan moral dan gambarnya
 - `js/kemenkeu.js`: bangunan kompleks, disalin dari folder 18 (asalnya folder 20, denah mengikuti foto udara yang diluruskan). Diubah sedikit: gedung utara digeser 6 m ke barat supaya lintasan muat
 - `js/pegawai.js`, `js/karakter.js`: pembalap dan gokart
+- `js/kontrol.js`: gambar keyboard setelah Mulai ditekan; salinan dari folder 18, labelnya ada di `js/main.js`
+- `js/tegak.js`: layar mendatar dan ukuran tombol sentuh; `js/pasang.js`: pemasangan PWA
 - `js/suara.js`: suara dan musik
 - `js/main.js`: fisika, lawan, kamera, tampilan, menu
