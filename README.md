@@ -1,6 +1,6 @@
 # Sangat Segera Racing
 
-*Kalau bisa dipercepat, kenapa diperlama?* (sebelumnya bernama Balapan Lucu)
+*Kalau bisa dipercepat, kenapa diperlambat?!* (sebelumnya bernama Balapan Lucu)
 
 Gokart 3D, 3 putaran, 4 pembalap. Buka `index.html` di Chrome atau Edge (tidak perlu dipasang).
 

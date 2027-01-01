@@ -25,7 +25,7 @@ const tema = `<?xml version="1.0" encoding="UTF-8" ?>
 <head>
 <meta charset='UTF-8'/>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
-<meta content='Sangat Segera Racing: Kalau bisa dipercepat, kenapa diperlama? Balap gokart 3D para PNS di meja kerja raksasa, Kompleks Kemenkeu, Monas, GBK, Simpang Semanggi, dan Kamar Mainan. Main sendiri atau bareng teman lewat kode ruang.' name='description'/>
+<meta content='Sangat Segera Racing: Kalau bisa dipercepat, kenapa diperlambat?! Balap gokart 3D para PNS di meja kerja raksasa, Kompleks Kemenkeu, Monas, GBK, Simpang Semanggi, dan Kamar Mainan. Main sendiri atau bareng teman lewat kode ruang.' name='description'/>
 <title>Sangat Segera Racing</title>
 <b:skin><![CDATA[
 body { margin: 0; font-family: system-ui, sans-serif; background: #2a1a10; color: #fff; }
