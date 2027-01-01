@@ -12,7 +12,7 @@ Main langsung: https://faqih-zulfikar.github.io/mini-balapan/ (tayang otomatis s
 
 ## HP, tablet, dan pemasangan (PWA)
 
-- Balapan selalu mendatar. Gas jalan sendiri; tahan tepi kiri atau kanan layar untuk belok, tombol lain di kedua sisi. Ketuk tombol barang untuk melempar ke depan, tahan sebentar lalu lepas untuk ke belakang (Gumpalan Revisi).
+- Menu dan balapan selalu mendatar sejak game dibuka; layar penuh aktif pada ketukan pertama. Gas jalan sendiri; tahan tepi kiri atau kanan layar untuk belok, tombol lain di kedua sisi. Ketuk tombol barang untuk melempar ke depan, tahan sebentar lalu lepas untuk ke belakang (Gumpalan Revisi).
 - Dari alamat GitHub Pages game bisa dipasang dan dimainkan tanpa internet (kecuali Main Bareng). Android, Chrome, dan Edge: tombol Pasang di menu. iPhone dan iPad: Bagikan > Tambahkan ke Layar Utama. Tidak tersedia di Blogspot.
 - `sw.js` dibuat oleh `scripts/pwa.mjs` dan dibuat ulang otomatis setiap kali tayang. Jangan diedit langsung.
 
