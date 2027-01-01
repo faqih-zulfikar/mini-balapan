@@ -1,0 +1,92 @@
+// Gokart rakitan alat kantor berpelat merah, pembalap hewan, dan kecoa terbang (tanpa gokart).
+(function () {
+  const T = THREE, { kotak, gabung, kanvas, tulisan } = ALAT;
+  const PEMBALAP = [
+    { id: 'bidin', nama: 'Bidin', jenis: 'Hamster', jabatan: 'Staf Arsip', kart: '#e8502e', aksen: '#ffc53d', bulu: '#d99a55', perut: '#fff0d8', syal: '#e02b2b', helm: '#1f6f8b', plat: 'B 1 DIN' },
+    { id: 'lastri', nama: 'Lastri', jenis: 'Kelinci', jabatan: 'Bendahara', kart: '#7b4fc9', aksen: '#ff9ec4', bulu: '#f3e3d0', perut: '#ffffff', syal: '#ffcf33', helm: '#d8477f', plat: 'B 4 YAR' },
+    { id: 'togar', nama: 'Togar', jenis: 'Kodok', jabatan: 'Humas', kart: '#1aa39a', aksen: '#f5f0e0', bulu: '#67b53c', perut: '#e9f2b0', syal: '#ff7a1a', helm: '#f0f0f0', plat: 'B 3 RITA' },
+    { id: 'jalu', nama: 'Jalu', jenis: 'Ayam Jago', jabatan: 'Apel Pagi', kart: '#2f62c9', aksen: '#ffd447', bulu: '#f7f2e8', perut: '#ffffff', syal: '#19b37a', helm: '#c92a2a', plat: 'B 5 UBUH' },
+    { id: 'kecoa', nama: 'Kang Coro', jenis: 'Kecoa Terbang', jabatan: 'Penghuni gudang arsip. Kebal genangan dan benda menggelinding', kart: '#8a4a1a', aksen: '#ffc53d', syal: '#2b66b8', plat: 'B 18 CORO', terbang: 1 }];
+  PEMBALAP.forEach(p => { p.hewan = 1; }); PEMBALAP.unshift(...PEGAWAI.PEGAWAI); // pegawai dulu, hewan sebagai tambahan
+  const bola = (r, a = 20, b = 14) => new T.SphereGeometry(r, a, b), sil = (a, b, h, n = 18) => new T.CylinderGeometry(a, b, h, n);
+  const X = Math.PI / 2;
+  const catM = new T.MeshStandardMaterial({ vertexColors: true, roughness: .32, metalness: .08, envMapIntensity: 1.1 });
+  const lembutM = new T.MeshStandardMaterial({ vertexColors: true, roughness: .85, envMapIntensity: .7 });
+  const gRoda = gabung([[new T.TorusGeometry(.42, .24, 12, 22), '#23252b', 0, 0, 0, 0, X], [sil(.36, .36, .36), '#e9edf0', 0, 0, 0, 0, 0, X], [sil(.24, .24, .44), '#26d0ce', 0, 0, 0, 0, 0, X], [sil(.1, .1, .5), '#fff', 0, 0, 0, 0, 0, X]]);
+  function badan(p) {
+    return gabung([
+      [kotak(1.9, .42, 3.5, .2), p.kart, 0, .55, .05], [kotak(1.25, .5, 1.4, .24), p.kart, 0, .82, 1.15, .14], [kotak(.5, .12, 1.3, .05), p.aksen, 0, 1.08, 1.12, .14],
+      [kotak(2.3, .26, .45, .12), p.aksen, 0, .5, 1.95], [kotak(.5, .55, 1.5, .22), p.kart, -1.05, .72, -.1], [kotak(.5, .55, 1.5, .22), p.kart, 1.05, .72, -.1],
+      [kotak(.52, .1, 1.1, .04), p.aksen, -1.05, 1, -.1], [kotak(.52, .1, 1.1, .04), p.aksen, 1.05, 1, -.1],
+      [kotak(1.3, 1, .35, .16), '#2b2f3a', 0, 1.15, -.95, -.15], [kotak(1.7, .62, .7, .18), '#434955', 0, .85, -1.45],
+      [kotak(2.3, .22, .35, .1), '#d5dae0', 0, .5, -1.95], [kotak(.14, .75, .3, .05), '#2b2f3a', -.8, 1.35, -1.65], [kotak(.14, .75, .3, .05), '#2b2f3a', .8, 1.35, -1.65],
+      // sayap belakang dari penggaris kayu
+      [kotak(2.7, .14, .75, .06), '#f0b24a', 0, 1.78, -1.75, .18], ...[-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map(i => [new T.BoxGeometry(.04, .03, i % 5 ? .2 : .36), '#4a2d10', i * .23, 1.84, -1.95, .18]),
+      [sil(.2, .25, .6), '#c9ced6', -.72, .62, -1.95, X], [sil(.2, .25, .6), '#c9ced6', .72, .62, -1.95, X], [sil(.14, .14, .62), '#111', -.72, .62, -1.97, X], [sil(.14, .14, .62), '#111', .72, .62, -1.97, X],
+      [bola(.17), '#fff6c8', -.75, .68, 2.05], [bola(.17), '#fff6c8', .75, .68, 2.05], [new T.TorusGeometry(.3, .06, 8, 18), '#222', 0, 1.35, .62, -.6],
+      [kotak(.34, .16, .08, .04), '#ff3131', -.85, .78, -1.83], [kotak(.34, .16, .08, .04), '#ff3131', .85, .78, -1.83],
+      [sil(.07, .07, 2.5), '#555', 0, .45, 1.2, 0, 0, X], [sil(.07, .07, 2.5), '#555', 0, .5, -1.2, 0, 0, X]]);
+  }
+  function orang(p) {
+    if (p.manusia) return PEGAWAI.orang(p).map(q => q.length ? gabung(q) : null);
+    const b = [[bola(.56), p.bulu, 0, 1.45, -.3, 0, 0, 0, [1, 1.1, .9]], [bola(.42), p.perut, 0, 1.42, -.02, 0, 0, 0, [1, 1.1, .8]],
+      [bola(.17), p.bulu, -.38, 1.5, .4], [bola(.17), p.bulu, .38, 1.5, .4], [sil(.13, .15, .75), p.bulu, -.45, 1.55, .08, 1.35], [sil(.13, .15, .75), p.bulu, .45, 1.55, .08, 1.35]];
+    const k = [[bola(.62, 24, 18), p.bulu, 0, 0, 0, 0, 0, 0, [1.08, .95, 1]]];
+    const mata = (x, y, z, r) => k.push([bola(r), '#fff', x, y, z], [bola(r * .7), '#1a1410', x * 1.02, y, z + r * .48], [bola(r * .24), '#fff', x * 1.02 + .04, y + r * .35, z + r * 1.08]);
+    const helm = () => k.push([new T.SphereGeometry(.68, 24, 12, 0, 6.283, 0, 1.45), p.helm, 0, .1, -.06, -.16], [new T.TorusGeometry(.66, .05, 8, 28), p.aksen, 0, .18, -.05, X - .16], [kotak(.18, .06, 1.05, .03), p.aksen, 0, .78, -.1, -.12],
+      [new T.TorusGeometry(.17, .05, 8, 16), '#3a2a1c', -.2, .5, .45, -.7], [new T.TorusGeometry(.17, .05, 8, 16), '#3a2a1c', .2, .5, .45, -.7], [sil(.15, .15, .05), '#8fe6ff', -.2, .5, .45, .87], [sil(.15, .15, .05), '#8fe6ff', .2, .5, .45, .87]);
+    if (p.id === 'bidin') { helm(); mata(-.26, .02, .5, .15); mata(.26, .02, .5, .15); k.push([bola(.3), p.perut, -.26, -.2, .42], [bola(.3), p.perut, .26, -.2, .42], [bola(.08), '#e0607a', 0, -.04, .68], [kotak(.16, .14, .05, .02), '#fff', 0, -.34, .68]);
+      for (const s of [-1, 1]) k.push([bola(.26), p.bulu, s * .58, .5, -.1, 0, 0, 0, [1, 1, .45]], [bola(.18), '#f2a0a0', s * .58, .5, -.02, 0, 0, 0, [1, 1, .45]]); b.push([bola(.14), p.bulu, 0, 1.2, -.9]); }
+    if (p.id === 'lastri') { helm(); mata(-.25, 0, .5, .15); mata(.25, 0, .5, .15); k.push([bola(.2), '#fff', -.12, -.22, .5], [bola(.2), '#fff', .12, -.22, .5], [bola(.07), '#ff7d9c', 0, -.1, .66], [kotak(.18, .18, .05, .02), '#fff', 0, -.38, .62]);
+      for (const s of [-1, 1]) k.push([bola(.2, 16, 14), p.bulu, s * .3, 1.15, -.1, -.1, 0, -s * .18, [1, 3.4, .55]], [bola(.12, 12, 12), '#ffb3c7', s * .31, 1.15, 0, -.1, 0, -s * .18, [1, 3.9, .5]]); b.push([bola(.25), '#fff', 0, 1.2, -.85]); }
+    if (p.id === 'togar') { helm(); for (const s of [-1, 1]) { k.push([bola(.26), p.bulu, s * .36, .5, .22]); mata(s * .37, .53, .34, .18); k.push([bola(.1), '#f08a7a', s * .5, -.12, .4]); } k.push([bola(.48), p.perut, 0, -.22, .2, 0, 0, 0, [1.15, .6, 1]], [new T.TorusGeometry(.34, .035, 6, 20, Math.PI), '#4a2a1a', 0, -.06, .5, .25, 0, Math.PI]); }
+    if (p.id === 'jalu') { helm(); mata(-.27, .05, .48, .14); mata(.27, .05, .48, .14); k.push([new T.ConeGeometry(.2, .5, 14), '#ffb01f', 0, -.08, .78, X], [bola(.13), '#e02b2b', -.09, -.32, .6, 0, 0, 0, [.8, 1.4, .7]], [bola(.13), '#e02b2b', .09, -.32, .6, 0, 0, 0, [.8, 1.4, .7]]);
+      for (let i = 0; i < 4; i++) k.push([bola(.2), '#e8242b', 0, .9 - i * .06, .28 - i * .26, 0, 0, 0, [.5, 1.3, .9]]); ['#1d8f6a', '#e8502e', '#ffc53d', '#2f62c9', '#7b4fc9'].forEach((w, i) => b.push([bola(.16), w, (i - 2) * .17, 1.75, -1.05, .7, 0, -(i - 2) * .25, [.7, 3.4, .5]])); }
+    return [gabung(b), gabung(k)];
+  }
+  // Garis tepi tebal seperti gambar Fight Club: kulit luar gelap yang hanya terlihat dari sisi belakang.
+  const mGaris = new T.MeshBasicMaterial({ color: '#1a110b', side: T.BackSide });
+  function garis(geo, tebal) { const g = new T.BufferGeometry(), p = geo.attributes.position, n = geo.attributes.normal, a = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { a[i * 3] = p.getX(i) + n.getX(i) * tebal; a[i * 3 + 1] = p.getY(i) + n.getY(i) * tebal; a[i * 3 + 2] = p.getZ(i) + n.getZ(i) * tebal; } g.setAttribute('position', new T.BufferAttribute(a, 3)); g.setIndex(geo.index); return new T.Mesh(g, mGaris); }
+  function kecoa(p) { // badan, kepala, rincian badan, rincian kepala, dan sayap
+    const c1 = '#7d3f14', c2 = '#a65a20', c3 = '#5a2b0c', b = [[bola(.72, 30, 20), c1, 0, .1, -.35, -.08, 0, 0, [.95, .6, 1.95]], [bola(.66, 26, 18), c2, 0, .3, .75, .1, 0, 0, [1.05, .62, .85]]], bd = [], k = [[bola(.5, 26, 18), c2, 0, 0, 0, 0, 0, 0, [1.08, .95, .9]]], kd = [];
+    for (let i = 0; i < 5; i++) bd.push([new T.TorusGeometry(.66 - i * .07, .035, 6, 26), c3, 0, .09, -.35 - i * .24, 0, 0, 0, [1, .62, 1]]); bd.push([bola(.3), '#f0c98a', 0, .58, .8, .2, 0, 0, [1.3, .3, .8]]);
+    const kaki = (x, z, a) => { const c = new T.CatmullRomCurve3([[x * .5, -.1, z], [x * 1.15, -.15, z + a * .2], [x * 1.3, -.7, z + a * .5], [x * 1.45, -.95, z + a * .75]].map(q => new T.Vector3(...q))); b.push([new T.TubeGeometry(c, 12, .065, 7), c3]); }; for (const s of [-1, 1]) { kaki(s, .7, .5); kaki(s, 0, -.1); kaki(s, -.7, -.7); }
+    for (const s of [-1, 1]) { kd.push([bola(.19, 18, 14), '#ffffff', s * .23, .14, .34], [bola(.1, 14, 10), '#1d1a18', s * .22, .13, .49], [bola(.035), '#fff', s * .22 + .04, .18, .57], [new T.TubeGeometry(new T.CatmullRomCurve3([[s * .14, .4, .1], [s * .4, 1, .3], [s * .9, 1.25, .2], [s * 1.3, 1.1, -.3]].map(q => new T.Vector3(...q))), 20, .032, 6), c3]); }
+    kd.push([new T.TorusGeometry(.2, .035, 7, 16, 2.7), '#3a1a08', 0, -.06, .42, .25, 0, 3.36], [kotak(.13, .12, .05, .02), '#fff', 0, -.24, .43]); // gigi seri
+    k.push([sil(.33, .36, .32, 20), '#17171b', 0, .5, -.06, -.12]); // peci
+    return [gabung(b), gabung(k), gabung(bd), gabung(kd)];
+  }
+  function buatKecoa(p, dalam, tambah) {
+    const naik = new T.Group(); naik.position.y = 1.5; dalam.add(naik); const [b, k, bd, kd] = kecoa(p), isi = (g, m, o = naik) => { const q = new T.Mesh(g, m); q.castShadow = true; o.add(q); return q; }; isi(b, catM); naik.add(garis(b, .035)); isi(bd, catM);
+    const kepala = new T.Group(); kepala.position.set(0, .55, 1.45); naik.add(kepala); isi(k, lembutM, kepala); kepala.add(garis(k, .032)); isi(kd, lembutM, kepala);
+    const mS = new T.MeshStandardMaterial({ color: '#ffd9a0', transparent: true, opacity: .5, side: T.DoubleSide, roughness: .2, emissive: '#7a4a10', emissiveIntensity: .25, depthWrite: false }), sh = new T.Shape(); sh.moveTo(0, 0); sh.bezierCurveTo(.5, .9, 2.4, 1, 2.9, .1); sh.bezierCurveTo(2.7, -.7, .9, -.9, 0, 0);
+    const gS = new T.ShapeGeometry(sh, 10).rotateX(-X), gP = gabung([[bola(.5, 20, 14), '#93501d', 0, 0, -.85, 0, 0, 0, [.72, .2, 2]]]), sayap = [];
+    for (const s of [-1, 1]) { const a = new T.Group(); a.position.set(s * .28, .62, .35); const m = new T.Mesh(gS, mS); m.scale.x = s; m.rotation.y = s * .25; a.add(m); naik.add(a); sayap.push({ a, s }); const e = new T.Group(); e.position.set(s * .25, .55, .45); e.rotation.set(.35, s * -.75, 0); isi(gP, catM, e); e.add(garis(gP, .03)); naik.add(e); }
+    return { kepala, sayap, naik };
+  }
+  function buat(p) {
+    const g = new T.Group(), isi = new T.Group(); g.add(isi); // g = posisi di lintasan, isi = miring dan trik
+    const poros = new T.Group(); poros.position.y = .9; isi.add(poros); const dalam = new T.Group(); dalam.position.y = -.9; poros.add(dalam);
+    const tambah = (geo, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; dalam.add(o); return o; };
+    let kepala, terbang = null;
+    if (p.terbang) { terbang = buatKecoa(p, dalam, tambah); kepala = terbang.kepala; }
+    else {
+      const gK = badan(p), [gb, gk, gbd, gkd] = orang(p); tambah(gK, catM); dalam.add(garis(gK, .03)); tambah(gb, lembutM); dalam.add(garis(gb, .036)); if (gbd) tambah(gbd, lembutM);
+      kepala = new T.Group(); kepala.position.set(0, p.manusia ? 2.3 + ((p.tg || 1) - 1) * .5 : 2.28, -.2); dalam.add(kepala); for (const q of [gk, gkd]) if (q) { const m = new T.Mesh(q, lembutM); m.castShadow = true; kepala.add(m); } kepala.add(garis(gk, p.manusia ? .038 : .02));
+    }
+    const roda = [[-1.2, .6, 1.25], [1.2, .6, 1.25], [-1.25, .64, -1.25], [1.25, .64, -1.25]].map((r, i) => { const a = new T.Group(); a.position.set(...r); const o = new T.Mesh(gRoda, catM); o.castShadow = true; if (i > 1) o.scale.set(1.25, 1.06, 1.06); a.add(o); if (!terbang) dalam.add(a); return { a, o }; });
+    const plat = new T.Mesh(new T.PlaneGeometry(.95, .36), new T.MeshStandardMaterial({ map: tulisan(p.plat, { w: 256, h: 96, latar: '#c4161c', warna: '#fff', ukuran: 56, tepi: '#fff' }), roughness: .5 })); plat.position.set(0, .93, -1.84); plat.rotation.y = Math.PI; if (terbang) plat.position.set(0, 1.2, -2); dalam.add(plat);
+    const mS = new T.MeshStandardMaterial({ color: new T.Color(p.syal).multiplyScalar(.78), roughness: .9 }), syal = []; let induk = dalam;
+    const leher = new T.Mesh(new T.TorusGeometry(.38, .14, 10, 20), mS); leher.rotation.x = X; leher.position.set(0, 1.86, -.25); if (terbang) { leher.position.set(0, 1.95, 1.15); leher.rotation.x = 0; } dalam.add(leher);
+    for (let i = 0; i < 6; i++) { const q = new T.Group(); q.position.set(i ? 0 : .22, i ? 0 : terbang ? 2.35 : 1.9, i ? -.36 : terbang ? .9 : -.55); const m = new T.Mesh(kotak(.42 - i * .02, .07, .42, .03, 1), mS); m.position.z = -.18; m.castShadow = true; q.add(m); induk.add(q); induk = q; syal.push(q); }
+    const mA = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const gA = new T.ConeGeometry(.24, 2.2, 14, 1, true); gA.translate(0, 1.1, 0); gA.rotateX(-X);
+    const api = [-.72, .72].map(x => { const a = new T.Mesh(gA, mA); a.position.set(terbang ? x * .5 : x, terbang ? 1.5 : .62, -2.2); dalam.add(a); const b = new T.Mesh(gA, mA.clone()); b.scale.set(.5, .5, .6); a.add(b); return a; });
+    const perisai = new T.Mesh(new T.SphereGeometry(2.7, 32, 22), new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, a: { value: 1 } },
+      vertexShader: 'varying vec3 n,v,p;void main(){vec4 m=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-m.xyz;p=position;gl_Position=projectionMatrix*m;}',
+      fragmentShader: 'varying vec3 n,v,p;uniform float t,a;void main(){float f=pow(1.-abs(dot(normalize(n),normalize(v))),2.4);float w=.5+.5*sin(p.y*3.+p.x*2.+t*5.);vec3 c=mix(vec3(.2,.75,1.),vec3(.9,.55,1.),w*.5);float s=smoothstep(.965,1.,dot(normalize(n),normalize(vec3(-.4,.7,.6))));gl_FragColor=vec4(c*(.6+f*1.7)+s,(.08+f*.85+s)*a);}' }));
+    perisai.position.y = 1.3; perisai.visible = false; g.add(perisai);
+    return { g, isi, poros, dalam, kepala, roda, syal, api, mA, perisai, p, terbang };
+  }
+  window.KARAKTER = { PEMBALAP, buat };
+})();

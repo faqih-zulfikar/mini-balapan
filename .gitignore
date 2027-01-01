@@ -1,0 +1,4 @@
+# video contoh, bukan bagian game
+*.mp4
+# hasil uji, dibuat ulang oleh scripts/blogger.mjs
+dist/uji-blogger.html
