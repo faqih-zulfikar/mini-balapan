@@ -188,10 +188,10 @@
       const cakar = new T.Group(); cakar.position.set(0, 12, 3); g.add(cakar); const lg = new T.CylinderGeometry(3.3, 3.7, 20, 28, 12); warnai(lg, (x, y) => loreng(Math.sin(y * 1.1) * .5 + .5)); lg.rotateX(X); lg.translate(0, 0, 10); const LG = bulu(lg, { panjang: 1, lapis: 7, ulang: 4, mat: m }); cakar.add(LG);
       const tp = new T.SphereGeometry(4.5, 36, 24); tp.scale(1.08, .78, 1.15); warnai(tp, () => t.copy(put)); const TP = bulu(tp, { panjang: .8, lapis: 7, ulang: 4, mat: m }); TP.position.z = 20; cakar.add(TP); const jari = new T.Mesh(gabung([-1, 0, 1].flatMap(i => [[bola(1.7), '#fff3e2', i * 2.5, -.7, 23.6 - Math.abs(i) * .7], [bola(.8), '#ef9a98', i * 2.5, -1.9, 23.7 - Math.abs(i) * .7]])), std({ roughness: .9 })); jari.castShadow = true; cakar.add(jari);
       const a = Z.di(k.s); Z.dunia(k.s, k.sisi * 29, 0, g.position); g.position.y = -.5; g.rotation.y = Math.atan2(k.sisi * Math.cos(a.th), -k.sisi * Math.sin(a.th)); scene.add(g);
-      // papan nama meja milik MPUSaktik, menghadap pembalap yang datang
+      // papan nama meja milik MPUSakti, menghadap pembalap yang datang
       const p = new T.Vector3(), pn = new T.Group(); Z.dunia(k.s - 13, k.sisi * 19, 0, pn.position); Z.dunia(k.s - 60, k.sisi * 3, 0, p); pn.rotation.y = Math.atan2(p.x - pn.position.x, p.z - pn.position.z); scene.add(pn);
       const kayu = new T.Mesh(gabung([[kotak(15, 4.6, 1.4, .4), '#6b3a1c', 0, 2.9, 0, -.16], [kotak(16, .8, 4, .3), '#4a2610', 0, .4, 0]]), std({ roughness: .5 })); kayu.castShadow = true; pn.add(kayu);
-      const nm = new T.Mesh(new T.PlaneGeometry(14, 3.7), new T.MeshStandardMaterial({ map: tulisan('MPUSaktik', { w: 768, h: 203, latar: '#15181e', warna: '#ffd447', ukuran: 118, tepi: '#ffd447' }), roughness: .4 })); nm.position.set(0, 2.95, .78); nm.rotation.x = -.16; pn.add(nm);
+      const nm = new T.Mesh(new T.PlaneGeometry(14, 3.7), new T.MeshStandardMaterial({ map: tulisan('MPUSakti', { w: 768, h: 203, latar: '#15181e', warna: '#ffd447', ukuran: 118, tepi: '#ffd447' }), roughness: .4 })); nm.position.set(0, 2.95, .78); nm.rotation.x = -.16; pn.add(nm);
       k.t = -1; Object.assign(k, { g, kep, mata, cakar, kena: false }); return k;
     }
     FITUR.kucing.forEach(kucing);
@@ -212,7 +212,7 @@
       for (const c of FITUR.cincin) c.m.scale.setScalar(1 + Math.sin(w * 5) * .03);
       for (const q of FITUR.stempel) { const l = q.y; q.y = stempelY(q, w); q.turun = q.y < l - .01; q.brak = q.y === 0 && l > 0; q.o.position.y = q.y0 + q.y; q.cap.material.opacity = .45 + .4 * (1 - q.y / 13); }
       for (const q of FITUR.pensil) { q.d = Math.sin(w * 1.25 + q.f) * 4.6; pasang(q.o, q.s, q.d, .98); q.o.rotation.order = 'YXZ'; q.o.rotation.z = q.d / .95; }
-      for (const k of FITUR.kucing) {
+      for (const k of FITUR.kucing) { if (pem.tanpaKucing) { k.g.visible = k.awas = k.hantam = k.brak = k.mulai = false; k.t = -1; k.jarak = 999; continue; } // MPUSakti sedang turun balapan sendiri
         const j = Z.selisih(k.s, pem.s); k.jarak = j; if (pem.jam != null) { const t0 = (pem.jam + k.s * .013) % 5.4; k.mulai = k.t < 0 && t0 < 3.4 && pem.jam > 0; k.t = t0 < 3.4 && pem.jam > 0 ? t0 - dt : -1; } // online: semua pemain melihat ayunan yang sama
         else
         if (k.t < 0 && j > 0 && j < Math.max(20, pem.v) * 1.75 && j > 20) { k.t = 0; k.kena = false; k.mulai = true; }

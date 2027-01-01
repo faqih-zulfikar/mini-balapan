@@ -3,7 +3,7 @@
 Gokart 3D, 3 putaran, 4 pembalap. Buka `index.html` di Chrome atau Edge (tidak perlu dipasang).
 
 - Sirkuit: Meja Kerja PNS, Kompleks Kemenkeu, Monas, Stadion GBK, Simpang Semanggi (rekor masing-masing terpisah).
-- Pembalap: 18 tokoh PNS Fight Club, 4 hewan, dan Kang Coro si kecoa terbang (kebal genangan dan benda menggelinding, sedikit lebih lambat).
+- Pembalap: 18 tokoh PNS Fight Club, 4 hewan, dan Kun Coro si kecoa terbang (kebal genangan dan benda menggelinding, sedikit lebih lambat).
 - Serangan: ambil map bertanda tanya, pakai dengan E. Tahan S lalu E untuk melempar Gumpalan Revisi ke belakang.
 - Pesan moral dari PNS Fight Club tampil saat jeda, di hasil balapan, dan di papan tepi lintasan.
 - Main Bareng: 2 sampai 4 pemain dengan kode ruang. Hanya dari Blogspot atau http://localhost, tidak dari berkas langsung.
@@ -12,6 +12,8 @@ Main langsung: https://faqih-zulfikar.github.io/mini-balapan/ (tayang otomatis s
 
 ## HP, tablet, dan pemasangan (PWA)
 
+- Alur menu: Mode (Karier, Balapan Bebas, Mabar), Pembalap, lalu Peta Karier, Sirkuit, atau Ruang. Enter untuk lanjut, Esc untuk kembali, panah untuk memilih pembalap.
+- Karier: 4 babak, 12 balapan; balapan terakhir tiap babak duel satu lawan satu. Masuk tiga besar untuk lanjut, duel harus menang. Hadiah: pangkat, warna gokart, dan MPUSakti sebagai pembalap. Kemajuan tersimpan di peramban (`bl_karier`).
 - Menu dan balapan selalu mendatar sejak game dibuka; layar penuh aktif pada ketukan pertama. Gas jalan sendiri; tahan tepi kiri atau kanan layar untuk belok, tombol lain di kedua sisi. Ketuk tombol barang untuk melempar ke depan, tahan sebentar lalu lepas untuk ke belakang (Gumpalan Revisi).
 - Dari alamat GitHub Pages game bisa dipasang dan dimainkan tanpa internet (kecuali Main Bareng). Android, Chrome, dan Edge: tombol Pasang di menu. iPhone dan iPad: Bagikan > Tambahkan ke Layar Utama. Tidak tersedia di Blogspot.
 - `sw.js` dibuat oleh `scripts/pwa.mjs` dan dibuat ulang otomatis setiap kali tayang. Jangan diedit langsung.
@@ -42,3 +44,6 @@ Ulangi setiap kali game berubah. `dist/uji-blogger.html` adalah halaman yang sam
 - `js/tegak.js`: layar mendatar dan ukuran tombol sentuh; `js/pasang.js`: pemasangan PWA
 - `js/suara.js`: suara dan musik
 - `js/main.js`: fisika, lawan, kamera, tampilan, menu
+- `js/karier.js`: 12 balapan Karier, cerita, bintang, pangkat, warna gokart; `js/raja.js`: jurus para raja
+- `js/sorot.js`: foto momen terbaik setelah finis (pencatatan, sudut kamera, judul, simpan)
+- `js/panggung.js`: panggung pemilihan pembalap; `js/foto-menu.js`: foto kartu menu

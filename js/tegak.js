@@ -9,5 +9,5 @@ window.TEGAK = (() => {
     if (!HP || sibuk) return; sibuk = true; try { const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen) await d.requestFullscreen({ navigationUI: 'hide' }); } catch { }
     try { await screen.orientation.lock('landscape'); } catch { } sibuk = false; pasang(); if (ukur) ukur(); }
   addEventListener('resize', pasang); pasang(); if (HP) addEventListener('pointerup', kunci, { once: true });
-  return { HP, kunci, dengar(f) { ukur = f; }, get lebar() { return wrap.clientWidth; }, get tinggi() { return wrap.clientHeight; } };
+  return { HP, kunci, dengar(f) { ukur = f; }, get putar() { return wrap.classList.contains('putar'); }, get lebar() { return wrap.clientWidth; }, get tinggi() { return wrap.clientHeight; } };
 })();

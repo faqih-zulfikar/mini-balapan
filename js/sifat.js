@@ -11,9 +11,10 @@
     perwita: ['Berbasis data: semua nitro terisi 30% lebih banyak', { isi: 1.3 }], dhoni: ['Pesilat: hadiah serudukan hampir dua kali lipat', { hadiah: 34 }],
     donny: ['Proses mulus: dorongan drift lebih lama', { drift: 1.7 }], mrx: ['Pesan lagi: barang kadang tidak habis dipakai', { hemat: .4 }],
     danang: ['Pelayanan prima: perisai bertahan lebih lama', { perisai: 12 }], azk4: ['Licik: melesat lebih lama saat menyalip', { salip: 1.7 }],
-    kabag: ['Punya wewenang: mulai balapan dengan perisai', { bekal: 'perisai' }], insp: ['Disegani: cakaran MPUSaktik tidak mempan', { kucing: 1 }],
+    kabag: ['Punya wewenang: mulai balapan dengan perisai', { bekal: 'perisai' }], insp: ['Disegani: cakaran MPUSakti tidak mempan', { kucing: 1 }],
     bidin: ['Mungil: sangat lincah, sedikit lebih pelan', { belok: 1.28, maks: .99 }], lastri: ['Kaki pegas: lompatannya paling tinggi', { lompat: 10 }],
     togar: ['Suka basah: genangan dan tinta tidak terasa', { licin: 0 }], jalu: ['Bangun paling pagi: dorongan start lebih lama', { mulai: 2.4 }],
+    mpus: ['Ilmu keris: nitro cepat terisi, sulit terpental, dan cakaran raksasa tidak mempan, tetapi kurang lincah', { isi: 1.2, dorong: .5, kucing: 1, belok: .9, maks: 1.01 }],
     kecoa: ['Terbang: kebal genangan dan benda menggelinding', {}] };
   const jadi = {}; for (const id in CIRI) jadi[id] = Object.assign({}, DASAR, CIRI[id][1]);
   const MISI = [['cincin', 'Lewati 2 cincin', 2], ['trik', 'Lakukan 2 trik di udara', 2], ['seruduk', 'Seruduk 2 lawan', 2], ['drift', 'Drift 3 kali', 3], ['petir', 'Ambil 3 petir', 3], ['pintas', 'Lewat jalan pintas', 1], ['angin', 'Salip setelah ikut angin', 1], ['kena', 'Kenai lawan dengan barang', 1], ['pimpin', 'Pimpin balapan 10 detik', 10], ['mulus', '20 detik tanpa celaka', 20]];
