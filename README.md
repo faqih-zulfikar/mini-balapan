@@ -1,14 +1,16 @@
-# Balapan Lucu
+# Sangat Segera Racing
+
+*Kalau bisa dipercepat, kenapa diperlama?* (sebelumnya bernama Balapan Lucu)
 
 Gokart 3D, 3 putaran, 4 pembalap. Buka `index.html` di Chrome atau Edge (tidak perlu dipasang).
 
-- Sirkuit: Meja Kerja PNS, Kompleks Kemenkeu, Monas, Stadion GBK, Simpang Semanggi (rekor masing-masing terpisah).
+- Sirkuit: Meja Kerja PNS, Kompleks Kemenkeu, Monas, Stadion GBK, Simpang Semanggi, Kamar Mainan (rekor masing-masing terpisah).
 - Pembalap: 18 tokoh PNS Fight Club, 4 hewan, dan Kun Coro si kecoa terbang (kebal genangan dan benda menggelinding, sedikit lebih lambat).
 - Serangan: ambil map bertanda tanya, pakai dengan E. Tahan S lalu E untuk melempar Gumpalan Revisi ke belakang.
 - Pesan moral dari PNS Fight Club tampil saat jeda, di hasil balapan, dan di papan tepi lintasan.
 - Main Bareng: 2 sampai 4 pemain dengan kode ruang. Hanya dari Blogspot atau http://localhost, tidak dari berkas langsung.
 
-Main langsung: https://faqih-zulfikar.github.io/mini-balapan/ (tayang otomatis setiap push ke `main`).
+Main langsung: https://faqih-zulfikar.github.io/ss-racing/ (tayang otomatis setiap push ke `main`).
 
 ## HP, tablet, dan pemasangan (PWA)
 
@@ -20,13 +22,13 @@ Main langsung: https://faqih-zulfikar.github.io/mini-balapan/ (tayang otomatis s
 
 ## Server Main Bareng (tayang sejak 2027-01-01)
 
-Main Bareng hanya diterima dari mini-balapan.blogspot.com dan faqih-zulfikar.github.io (`ASAL_GOKART` di `wrangler.jsonc`). Ruangnya ada di `20. Kota Plat Merah/server/src/gokart.js` (satu server dengan Kota Plat Merah dan Ojol Rush). Uji di laptop: di folder server jalankan `npx wrangler dev --port 8787 --var UJI:1`, lalu `node uji/gokart.test.mjs`. Menayangkannya memperbarui server bersama, jadi selalu minta persetujuan dulu.
+Main Bareng hanya diterima dari ss-racing.blogspot.com dan faqih-zulfikar.github.io (`ASAL_GOKART` di `wrangler.jsonc`). Ruangnya ada di `20. Kota Plat Merah/server/src/gokart.js` (satu server dengan Kota Plat Merah dan Ojol Rush). Uji di laptop: di folder server jalankan `npx wrangler dev --port 8787 --var UJI:1`, lalu `node uji/gokart.test.mjs`. Menayangkannya memperbarui server bersama, jadi selalu minta persetujuan dulu.
 
-## Menayangkan di mini-balapan.blogspot.com
+## Menayangkan di ss-racing.blogspot.com
 
 1. `node scripts/blogger.mjs`
 2. Buka `dist/tema-blogger.xml` di Notepad, salin semua isinya.
-3. Blogger > mini-balapan > Tema > panah di sebelah Sesuaikan > Edit HTML. Hapus semua, tempel, Simpan.
+3. Blogger > ss-racing > Tema > panah di sebelah Sesuaikan > Edit HTML. Hapus semua, tempel, Simpan.
 
 Ulangi setiap kali game berubah. `dist/uji-blogger.html` adalah halaman yang sama untuk dicoba di laptop.
 

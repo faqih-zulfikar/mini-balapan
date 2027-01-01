@@ -1,4 +1,4 @@
-// Membangun tema Blogger untuk mini-balapan.blogspot.com. Seluruh game ditanam di tema;
+// Membangun tema Blogger untuk ss-racing.blogspot.com. Seluruh game ditanam di tema;
 // hanya three.js yang diambil dari jsDelivr (versi sama, dikunci dengan sidik SRI).
 // Setiap kali game berubah: `node scripts/blogger.mjs`, lalu tempel ulang dist/tema-blogger.xml.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
@@ -25,8 +25,8 @@ const tema = `<?xml version="1.0" encoding="UTF-8" ?>
 <head>
 <meta charset='UTF-8'/>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
-<meta content='Balapan Lucu: balapan gokart 3D para PNS di meja kerja raksasa, Kompleks Kemenkeu, Monas, GBK, dan Simpang Semanggi. Main sendiri atau bareng teman lewat kode ruang.' name='description'/>
-<title>Balapan Lucu</title>
+<meta content='Sangat Segera Racing: Kalau bisa dipercepat, kenapa diperlama? Balap gokart 3D para PNS di meja kerja raksasa, Kompleks Kemenkeu, Monas, GBK, Simpang Semanggi, dan Kamar Mainan. Main sendiri atau bareng teman lewat kode ruang.' name='description'/>
+<title>Sangat Segera Racing</title>
 <b:skin><![CDATA[
 body { margin: 0; font-family: system-ui, sans-serif; background: #2a1a10; color: #fff; }
 #muatblog { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; font-size: 18px; }
@@ -34,7 +34,7 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #2a1a10; color
 ]]></b:skin>
 </head>
 <body>
-<div id='muatblog'>Memuat Balapan Lucu…</div>
+<div id='muatblog'>Memuat Sangat Segera Racing…</div>
 <div id='blogger'><b:section id='utama' showaddelement='no'/></div>
 <script>
 //<![CDATA[
