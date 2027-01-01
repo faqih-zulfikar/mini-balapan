@@ -8,6 +8,8 @@ Gokart 3D, 3 putaran, 4 pembalap. Buka `index.html` di Chrome atau Edge (tidak p
 - Pesan moral dari PNS Fight Club tampil saat jeda, di hasil balapan, dan di papan tepi lintasan.
 - Main Bareng: 2 sampai 4 pemain dengan kode ruang. Hanya dari Blogspot atau http://localhost, tidak dari berkas langsung.
 
+Main langsung: https://faqih-zulfikar.github.io/mini-balapan/ (tayang otomatis setiap push ke `main`).
+
 ## Server Main Bareng
 
 Ruangnya ada di `20. Kota Plat Merah/server/src/gokart.js` (satu server dengan Kota Plat Merah dan Ojol Rush). Uji di laptop: di folder server jalankan `npx wrangler dev --port 8787 --var UJI:1`, lalu `node uji/gokart.test.mjs`. Menayangkannya memperbarui server bersama, jadi selalu minta persetujuan dulu.
